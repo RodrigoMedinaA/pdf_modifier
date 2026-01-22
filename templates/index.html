@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Renombrador de PDFs</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .container {
+            border: 1px solid #ccc;
+            padding: 2rem;
+            border-radius: 8px;
+            background: #f9f9f9;
+        }
+
+        .btn {
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-download {
+            background: #28a745;
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Servicio de Escaneo de PDFs</h1>
+        <p>Sube hasta 100 archivos PDF. El sistema detectará el código de barras y los renombrará.</p>
+
+        <form action="/procesar" method="post" enctype="multipart/form-data">
+            <input type="file" name="files" accept=".pdf" multiple required>
+            <br><br>
+            <button type="submit" class="btn">Procesar Archivos</button>
+        </form>
+
+        {% if zip_link %}
+        <div style="margin-top: 30px; border-top: 2px solid #eee; padding-top: 20px;">
+            <h3>Resultados:</h3>
+            <table>
+                <tr>
+                    <th>Nombre Original</th>
+                    <th>Nuevo Nombre</th>
+                    <th>Estado</th>
+                </tr>
+                {% for res in resultados %}
+                <tr>
+                    <td>{{ res.original_name }}</td>
+                    <td>{{ res.new_name }}</td>
+                    <td>{{ res.status }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+
+            <div style="text-align: center;">
+                <a href="/static/{{ zip_link }}" class="btn btn-download">⬇ Descargar Todo (ZIP)</a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</body>
+
+</html>
